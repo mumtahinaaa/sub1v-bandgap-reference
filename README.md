@@ -53,10 +53,9 @@ unlike a voltage-mode (Kuijk/Brokaw) reference that is locked near 1.2 V.
 ## Reproducing
 
 1. Set up a Virtuoso environment with gpdk090.
-2. Import the netlists in `/netlists` (or rebuild the schematic from `/docs`).
+2. Rebuild the schematic from `/docs` (circuit_diagram.png) in Virtuoso with gpdk090.
 3. Load the ADE state in `/ade` and run the DC temperature sweep.
-4. A nodeset file is provided to seed the sweep from a known-good warm operating
-   point and avoid the zero-current startup state at cold corners.
+
 
 ## Reference
 
