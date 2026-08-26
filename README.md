@@ -31,21 +31,24 @@ unlike a voltage-mode (Kuijk/Brokaw) reference that is locked near 1.2 V.
 |---|---|
 | N (emitter ratio) | 8 |
 | R1 | 11.2 kΩ |
+| R2 (named `r` in the ADE design-variables table) | 49 kΩ |
 | R3 | 72 kΩ |
-| r | 49 kΩ |
+| L (PMOS length) | 1.5 µm |
+| W (PMOS width) | 6 µm |
 
 ## Results (simulated)
 
-- V_REF ≈ 857 mV (within 0.8–0.9 V target)
-- Parabolic V_REF(T), peak ~50–60 °C — first-order compensated, uncompensated curvature
-- ΔV_REF ≈ 1.3 mV over [−20, 100] °C
+- V_REF ≈ 857 mV (within 0.8–0.9 V target), peak of the parabolic curve near 25–60 °C
+- Parabolic V_REF(T) — first-order compensated, uncompensated curvature remains
+- ΔV_REF ≈ 1.3–1.5 mV over [−20, 100] °C
+- TC extracted in the ADE waveform calculator via `deriv(VDC("/Vref"))*(1/VDC("/Vref"))*1e6`
 - See `/results` for plots and data.
 
 ## Tools
 
 - Cadence Virtuoso ADE L
 - Spectre
-- gpdk090 PDK (not included — licensed)
+- gpdk090 PDK
 
 ## Reproducing
 
